@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:translateX="0"
+        android:translateY="0">
+        <!-- Golden Halo / Glow Circle -->
+        <path
+            android:fillColor="#155D27"
+            android:pathData="M54,20 A34,34 0 1,0 54,88 A34,34 0 1,0 54,20 Z" />
+            
+        <!-- Shopping Basket Handle -->
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="3.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:fillColor="#00000000"
+            android:pathData="M42,46 C42,35 66,35 66,46" />
+            
+        <!-- Shopping Basket Body (White & Gold) -->
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M33,47 L75,47 L70,76 C69.5,78 68,79 66,79 L42,79 C40,79 38.5,78 38,76 L33,47 Z" />
+            
+        <!-- Basket Weave Lines in Gold -->
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="2.5"
+            android:strokeLineCap="round"
+            android:pathData="M32,47 L76,47" />
+        <path
+            android:strokeColor="#D4AF37"
+            android:strokeWidth="1.8"
+            android:pathData="M46,51 L47,75 M54,51 L54,75 M62,51 L61,75 M37,59 L71,59 M38,67 L70,67" />
+            
+        <!-- Discount Starburst Badge in Rich Gold -->
+        <path
+            android:fillColor="#FFD700"
+            android:pathData="M66,30 L69,35 L75,34 L74,40 L79,43 L75,47 L77,53 L71,53 L68,58 L64,54 L59,57 L60,51 L55,47 L60,43 L58,37 L64,38 Z" />
+            
+        <!-- Percentage Symbol in Center of Badge -->
+        <path
+            android:fillColor="#0B3C1D"
+            android:pathData="M64,41 A1.2,1.2 0 1,0 64,43.4 A1.2,1.2 0 1,0 64,41 Z M70,47 A1.2,1.2 0 1,0 70,49.4 A1.2,1.2 0 1,0 70,47 Z" />
+        <path
+            android:strokeColor="#0B3C1D"
+            android:strokeWidth="1.2"
+            android:strokeLineCap="round"
+            android:pathData="M71,41 L63,49" />
+    </group>
+</vector>

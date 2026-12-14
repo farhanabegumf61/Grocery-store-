@@ -1,0 +1,206 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile for customer or admin",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Auth UID" },
+        "email": { "type": "string", "description": "Email address" },
+        "displayName": { "type": "string", "description": "Full name" },
+        "phone": { "type": "string", "description": "Contact number" },
+        "role": { "type": "string", "enum": ["customer", "admin"], "description": "User authorization role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp via serverTimestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp via serverTimestamp" }
+      },
+      "required": ["userId", "email", "role", "createdAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Admin whitelist entry for role-based access",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Admin Auth UID" },
+        "email": { "type": "string", "description": "Admin email" },
+        "role": { "type": "string", "enum": ["admin"], "description": "Admin role indicator" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp" }
+      },
+      "required": ["userId", "email", "role", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Grocery category classification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "icon": { "type": "string" },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["nameEn", "nameBn", "icon"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Grocery product with purchase, selling, discount prices, and inventory stock",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nameEn": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "categoryName": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "unit": { "type": "string" },
+        "stockQuantity": { "type": "number" },
+        "minStockAlert": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "description": { "type": "string" },
+        "isAvailable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameEn", "nameBn", "categoryId", "sellingPrice", "unit", "stockQuantity", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with Bangladesh shipping, payment method, delivery type, and items",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "deliveryType": { "type": "string", "enum": ["home_delivery", "store_pickup"] },
+        "shippingAddress": { "type": "string" },
+        "division": { "type": "string" },
+        "district": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bkash_manual", "nagad_manual", "online_gateway"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "verified", "failed"] },
+        "transactionId": { "type": "string" },
+        "orderStatus": { "type": "string", "enum": ["pending", "processing", "shipped", "delivered", "cancelled"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "customerId", "customerName", "customerPhone", "items", "totalAmount", "deliveryType", "paymentMethod", "orderStatus", "createdAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Grocery supplier partner info",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "company": { "type": "string" },
+        "address": { "type": "string" },
+        "email": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "company", "createdAt"]
+    },
+    "PurchaseLog": {
+      "title": "PurchaseLog",
+      "description": "Incoming stock purchase history record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "totalCost": { "type": "number" },
+        "invoiceNumber": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supplierId", "productId", "quantity", "unitCost", "totalCost", "createdAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Operational expense record for accounting",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amount": { "type": "number" },
+        "notes": { "type": "string" },
+        "date": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "amount", "createdAt"]
+    },
+    "StoreSetting": {
+      "title": "StoreSetting",
+      "description": "Store configuration and payment gateway status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "storeName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "currency": { "type": "string" },
+        "isGatewayEnabled": { "type": "boolean" },
+        "deliveryFeeHome": { "type": "number" },
+        "minOrderAmount": { "type": "number" },
+        "bKashMerchantNumber": { "type": "string" },
+        "nagadMerchantNumber": { "type": "string" },
+        "noticeBn": { "type": "string" },
+        "noticeEn": { "type": "string" }
+      },
+      "required": ["storeName", "currency", "isGatewayEnabled"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles with strict access by owner or admin"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Admin authorization documents"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Store grocery catalog"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders and fulfillment status"
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Supplier contacts and vendor accounts"
+    },
+    "/purchase_logs/{logId}": {
+      "schema": { "$ref": "#/entities/PurchaseLog" },
+      "description": "Inventory restock and supplier purchases"
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Store running expenses"
+    },
+    "/store_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSetting" },
+      "description": "Store configuration, delivery fee, merchant accounts"
+    }
+  }
+}

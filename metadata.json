@@ -1,0 +1,6 @@
+{
+  "name": "Discount Store",
+  "description": "Grocery shopping and store management app with customer ordering and admin seller panel in BDT",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
